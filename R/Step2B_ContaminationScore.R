@@ -324,7 +324,7 @@ STEP2B_ContaminationScore<-function(obj,Outdir,Name,resol=0.8,OverlapRatio=0.5,g
 
   p4 <- DimPlot(obj, reduction = "umap",group.by = "scCLINIC_Level",raster=FALSE,pt.size = 0.1,cols = col)#rev(viridis(length(unique(obj$scCLINIC_Level)))))
   p6 <- DimPlot(obj, reduction = "umap",group.by = OverlapRatio,raster=FALSE,pt.size = 0.1)
-  p8 <- FeaturePlot(obj, reduction = "umap",features = "scCLINICScore",pt.size = 0.1)
+  p8 <- FeaturePlot(obj, reduction = "umap",features = "scCLINICScore",pt.size = 1)
   ggsave(filename = paste0(folder_path_Step2_Output,"scCLINICResult.png"), p6+p4+p8, height = 5, width = 15, dpi = 300)
 
   ##Store score in Subcluster (sync with updated seurat object), OPTIONAL
