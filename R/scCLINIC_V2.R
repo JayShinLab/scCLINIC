@@ -13,7 +13,7 @@
 #' @examples
 #' scCLINIC_Main_Function("kidney",obj,"~/user/output/")
 #' scCLINIC_Main_Function("kidney","~/user/kidney.rds","~/user/output/")
-#' scCLINIC_Main_Function("kidney","~/user/kidney.rds","~/user/output/", OverlapRatio = "CT.Park",CELLANNOTATION = TRUE)
+#' scCLINIC_Main_Function("kidney","~/user/kidney.rds","~/user/output/", xSD = "CT.Park",CELLANNOTATION = TRUE)
 scCLINIC_V2 <-function(Name,Input,Output,resol=0.8,xSDList = c(1,1.2,1.25,1.5,2.0,2.5,3.0),xSD=2,ISThreshold=0,CELLANNOTATION = FALSE,rm_tmp = FALSE, SCT = FALSE){
 
  if (CELLANNOTATION){
@@ -24,30 +24,30 @@ scCLINIC_V2 <-function(Name,Input,Output,resol=0.8,xSDList = c(1,1.2,1.25,1.5,2.
     } else {
       obj <- Input
     }
-    obj <- STEP1C_RecalculateGlobalMarkers_IdentityScore_V2(obj,Output,Name,resol="Manual",OverlapRatio,CELLANNOTATION = TRUE)
-    obj <- STEP1D_FilterLowISCluster_V2(obj,Output,Name,resol="Manual",OverlapRatio,ISThreshold,CELLANNOTATION = TRUE)
+    obj <- STEP1C_RecalculateGlobalMarkers_IdentityScore_V2(obj,Output,Name,resol="Manual",xSD,CELLANNOTATION = TRUE)
+    obj <- STEP1D_FilterLowISCluster_V2(obj,Output,Name,resol="Manual",xSD,ISThreshold,CELLANNOTATION = TRUE)
     saveRDS(obj,paste0(data_path,"/step1d.rds"))
-    STEP2A_Subcluster_V2(obj,Output,Name,resol="Manual",OverlapRatio,CELLANNOTATION = TRUE)
-    obj <- STEP2B_ContaminationScore_V2(obj,Output,Name,resol="Manual",OverlapRatio,CELLANNOTATION = TRUE)
-    PlotContaminationPattern_V2(obj,Output,Name,OverlapRatio,CELLANNOTATION = TRUE)
+    STEP2A_Subcluster_V2(obj,Output,Name,resol="Manual",xSD,CELLANNOTATION = TRUE)
+    obj <- STEP2B_ContaminationScore_V2(obj,Output,Name,resol="Manual",xSD,CELLANNOTATION = TRUE)
+    PlotContaminationPattern_V2(obj,Output,Name,xSD,CELLANNOTATION = TRUE)
 
   }else{
     obj <- STEP1A_GlobalMarkers(Input,Output,Name,resol, SCT = SCT)
     obj <- STEP1B_MergingCluster_V2(obj,Output,Name,resol, SCT = SCT)
-    obj <- STEP1C_RecalculateGlobalMarkers_IdentityScore_V2(obj,Output,Name,resol,OverlapRatio, SCT = SCT)
-    obj <- STEP1D_FilterLowISCluster_V2(obj,Output,Name,resol,OverlapRatio,ISThreshold, SCT = SCT)
+    obj <- STEP1C_RecalculateGlobalMarkers_IdentityScore_V2(obj,Output,Name,resol,xSD, SCT = SCT)
+    obj <- STEP1D_FilterLowISCluster_V2(obj,Output,Name,resol,xSD,ISThreshold, SCT = SCT)
     saveRDS(obj, paste0(data_path,"/step1d.rds"))
-    STEP2A_Subcluster_V2(obj,Output,Name,resol,OverlapRatio, SCT = SCT)
-    obj <- STEP2B_ContaminationScore_V2(obj,Output,Name,resol,OverlapRatio, SCT = SCT)
-    PlotContaminationPattern_V2(obj,Output,Name,OverlapRatio)
+    STEP2A_Subcluster_V2(obj,Output,Name,resol,xSD, SCT = SCT)
+    obj <- STEP2B_ContaminationScore_V2(obj,Output,Name,resol,xSD, SCT = SCT)
+    PlotContaminationPattern_V2(obj,Output,Name,xSD)
   }
   if (CELLANNOTATION){
-    OverlapRatio <- "annotation_index" #User manual cellannotation
+    xSD <- "annotation_index" #User manual cellannotation
   }else{
-    OverlapRatio <- paste0("Overlap_Ratio_",OverlapRatio)
+    xSD <- paste0("Overlap_Ratio_",xSD)
   }
   if(rm_tmp){
     dir_delete(paste0(Output,Name,"_Step1"))
-    dir_delete(paste0(Output,Name,"_Step2/",OverlapRatio,"_recluster"))
+    dir_delete(paste0(Output,Name,"_Step2/",xSD,"_recluster"))
   }
 }
