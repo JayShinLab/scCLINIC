@@ -51,6 +51,9 @@ scCLINIC was built using following package versions:
 * cowplot (1.1.1) 
 * R.utils (2.12.2)
 * fs (1.6.3)
+* patchwork (1.1.3)
+* ggpubr (0.6.0)
+* mclust (6.0.1)
 
 ## Input and Output
 
