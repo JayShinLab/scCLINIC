@@ -159,6 +159,7 @@ PlotContaminationPattern(obj,Output,Name,OverlapRatio,CELLANNOTATION = TRUE)
 ```
 In the following sections, we used the result of **Step-by-step for 1. Without user annotation** to breakdown and illustrate each scCLINIC steps.
 
+# Detect
 ## Step1A
 
 - With input of post-QC Seurat object, scCLINIC begins with clustering cells at high resolution and identifying marker genes for each cluster.
@@ -267,6 +268,7 @@ obj$scCLINIC_artifact <- ifelse(as.numeric(levels(obj$scCLINIC_Level))[obj$scCLI
 ![Figure 8.](example_output/M3_scCLINICResult.png)
 **Figure 8.** scCLINIC Subcluster ID, Subclusters contamination levels (scCLINIC_Level: 1 to 7 contamination levels) and scCLINIC score within Major Cluster 3 (M3).
 
+# Interpret & Act
 ## PlotContaminationPattern
 
 - This section plots the scCLINIC score and CCS (Cluster Contamination Score) for each subcluster.
